@@ -1,0 +1,71 @@
+type tabInt : array [0..127] of integer     {kapasitas 128}
+
+procedure isiArray(in/out A : tabInt, in n : integer)
+{I.S. terdefinisi bilangan bulat n
+ F.S. array A berisi n bilangan dari masukan}
+kamus
+    i : integer
+algoritma
+    for i <- 0 to n-1 do
+        input(A[i])
+    endfor
+endprocedure
+
+procedure cetakArray(in A : tabInt, in n : integer)
+{I.S. terdefinisi array A berisi n bilangan
+ F.S. isi array A ditampilkan ke layar}
+kamus
+    i : integer
+algoritma
+    for i <- 0 to n-1 do
+        output(A[i])
+    endfor
+endprocedure
+
+procedure balik(in/out A : tabInt, in n : integer)
+{I.S. terdefinisi array A berisi n bilangan
+ F.S. isi array A terbalik urutannya}
+kamus
+    i, temp : integer
+algoritma
+    for i <- 0 to (n div 2) - 1 do
+        temp <- A[i]
+        A[i] <- A[n-1-i]
+        A[n-1-i] <- temp
+    endfor
+endprocedure
+
+function zigzag(A : tabInt, n : integer) -> boolean
+{diberikan array A berisi n bilangan, mengembalikan true jika
+ elemen berselang-seling naik-turun (atau turun-naik), selain itu false}
+kamus
+    i : integer
+    ok : boolean
+algoritma
+    ok <- true
+    i <- 1
+    while (i <= n-1) and ok do
+        if A[i] = A[i-1] then
+            ok <- false
+        else if i >= 2 then
+            if (A[i-1] - A[i-2]) * (A[i] - A[i-1]) > 0 then
+                ok <- false         {arah selisih sama, bukan zigzag}
+            endif
+        endif
+        i <- i + 1
+    endwhile
+    return ok
+endfunction
+
+program LarikZigzag
+kamus
+    A : tabInt
+    n : integer
+algoritma
+    input(n)
+    isiArray(A, n)
+    output(zigzag(A, n))
+    balik(A, n)
+    cetakArray(A, n)
+    output(zigzag(A, n))
+endprogram
